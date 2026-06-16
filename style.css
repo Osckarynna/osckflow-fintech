@@ -1,0 +1,66 @@
+/* OsckFlow — style.css
+   Apenas o que o Tailwind não cobre nativamente */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+body { font-family: 'Inter', sans-serif; }
+
+/* Gradiente da marca */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #1a7a50, #2ecc87);
+}
+
+/* Glow no focus dos inputs */
+.input-focus:focus {
+  outline: none;
+  border-color: #2ecc87;
+  box-shadow: 0 0 0 3px rgba(46, 204, 135, 0.2);
+}
+
+/* Estado Normal (Não selecionado) */
+.cat-pill {
+    background-color: #ffffff; /* bg-gray-100 do Tailwind */
+    color: #374151;            /* text-gray-700 do Tailwind */
+    transition: all 0.2s ease-in-out;
+}
+
+/* Pill de categoria selecionada */
+.cat-pill-selected {
+  background: linear-gradient(135deg, #1a7a50, #2ecc87);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(26, 122, 80, 0.35);
+}
+
+/* Ornamento do card dica */
+.tip-orb::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(46,204,135,.15);
+}
+
+/* Seta customizada do select */
+.select-arrow {
+  pointer-events: none;
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Barra de progresso do limite */
+.progress-fill {
+  height: 100%;
+  width: 81%;
+  background: linear-gradient(90deg, #1a7a50, #2ecc87);
+  border-radius: 999px;
+}
+
+/* Hover do botão submit */
+.btn-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(26, 122, 80, 0.45);
+}

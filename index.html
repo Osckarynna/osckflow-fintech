@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar Gasto — OsckFlow</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind config: cores da marca -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark:   '#0d3b2e',
+              mid:    '#145a3c',
+              DEFAULT:'#1a7a50',
+              light:  '#22a066',
+              accent: '#2ecc87',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts + CSS mínimo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-900 flex min-h-screen">
+
+  <!-- ============================
+       SIDEBAR — desktop
+       ============================ -->
+  <aside class="hidden lg:flex w-64 flex-shrink-0 bg-brand-dark flex-col h-screen sticky top-0 overflow-y-auto">
+
+    <!-- Logo -->
+    <div class="px-6 pt-8 pb-6 border-b border-white/10">
+      <img src="logotipo.png" alt="OsckFlow" class="w-36 mx-auto" />
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 py-5">
+      <p class="text-brand-accent text-xs font-bold tracking-widest uppercase px-6 mb-2">Menu</p>
+
+      <a href="#" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </a>
+
+      <!-- Item ativo -->
+      <a href="index.html" class="flex items-center gap-3 pl-5 pr-6 py-3 text-brand-accent text-sm font-medium bg-brand-accent/10 border-l-4 border-brand-accent transition-colors">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Registrar Gasto
+      </a>
+
+      <a href="#" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="12 8 12 12 14 14"/>
+          <path d="M3.05 11a9 9 0 1 0 .5-4.5"/><polyline points="3 3 3 9 9 9"/>
+        </svg>
+        Histórico
+      </a>
+
+      <a href="#" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7"/>
+        </svg>
+        Categorias
+      </a>
+
+      <a href="#" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        Alertas e Limite
+      </a>
+
+      <p class="text-brand-accent text-xs font-bold tracking-widest uppercase px-6 mt-5 mb-2">Sistema</p>
+
+      <a href="#" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Configuração
+      </a>
+    </nav>
+
+    <!-- Usuário -->
+    <div class="px-6 py-5 border-t border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-brand-accent flex items-center justify-center text-xs font-bold text-brand-dark flex-shrink-0">
+          OA
+        </div>
+        <div class="min-w-0">
+          <p class="text-white text-sm font-semibold truncate">Osckarynna</p>
+          <p class="text-brand-accent text-xs cursor-pointer">Ver perfil</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- ============================
+       TOPBAR — mobile
+       ============================ -->
+  <div class="lg:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between bg-brand-dark px-5 py-4">
+    <img src="logo.png" alt="OsckFlow" class="w-28" />
+    <button onclick="toggleMenu()" class="flex flex-col gap-1.5 p-1" aria-label="Menu">
+      <span class="block w-5 h-0.5 bg-white rounded"></span>
+      <span class="block w-5 h-0.5 bg-white rounded"></span>
+      <span class="block w-5 h-0.5 bg-white rounded"></span>
+    </button>
+  </div>
+
+  <!-- Overlay mobile -->
+  <div id="mobileNav" class="hidden fixed inset-0 z-50 bg-black/50 lg:hidden" onclick="closeMobileNav(event)">
+    <aside class="absolute left-0 top-0 bottom-0 w-64 bg-brand-dark flex flex-col">
+      <div class="px-6 pt-8 pb-6 border-b border-white/10">
+        <img src="logo.png" alt="OsckFlow" class="w-32 mx-auto" />
+      </div>
+      <nav class="flex-1 py-5 overflow-y-auto">
+        <p class="text-brand-accent text-xs font-bold tracking-widest uppercase px-6 mb-2">Menu</p>
+        <a href="#" onclick="closeMenu()" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>Dashboard
+        </a>
+        <a href="index.html" onclick="closeMenu()" class="flex items-center gap-3 px-6 py-3 text-brand-accent text-sm font-medium bg-brand-accent/10 border-l-4 border-brand-accent">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>Registrar Gasto
+        </a>
+        <a href="#" onclick="closeMenu()" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <polyline points="12 8 12 12 14 14"/>
+            <path d="M3.05 11a9 9 0 1 0 .5-4.5"/><polyline points="3 3 3 9 9 9"/>
+          </svg>Histórico
+        </a>
+        <a href="#" onclick="closeMenu()" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>Categorias
+        </a>
+        <a href="#" onclick="closeMenu()" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>Alertas e Limite
+        </a>
+        <a href="#" onclick="closeMenu()" class="flex items-center gap-3 px-6 py-3 text-white/60 text-sm font-medium hover:bg-white/5 hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+          </svg>Configuração
+        </a>
+      </nav>
+      <div class="px-6 py-5 border-t border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-brand-accent flex items-center justify-center text-xs font-bold text-brand-dark">OA</div>
+          <div>
+            <p class="text-white text-sm font-semibold">Osckarynna</p>
+            <p class="text-brand-accent text-xs">Ver perfil</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+
+  <!-- ============================
+       CONTEÚDO PRINCIPAL
+       ============================ -->
+  <main class="flex-1 min-w-0 pt-20 lg:pt-0">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-10">
+
+      <!-- Cabeçalho da página -->
+      <div class="flex items-start justify-between gap-4 flex-wrap mb-8">
+        <div>
+          <p class="text-brand text-xs font-bold tracking-widest uppercase mb-1">Finanças</p>
+          <h1 class="text-2xl lg:text-3xl font-extrabold text-gray-900 tracking-tight">Registrar Gasto</h1>
+          <p class="text-gray-500 text-sm mt-1">Preencha os dados para adicionar uma nova despesa.</p>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-brand border-2 border-brand px-4 py-2 rounded-xl hover:bg-brand hover:text-white transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          Voltar
+        </a>
+      </div>
+
+      <!-- Grid principal: 2 colunas desktop / 1 coluna mobile -->
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+
+        <!-- ── COLUNA ESQUERDA: cards informativos ── -->
+        <div class="lg:col-span-2 flex flex-col gap-5">
+
+          <!-- Card dica (verde escuro) -->
+          <div class="relative bg-brand-dark rounded-2xl p-6 overflow-hidden tip-orb">
+            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-4 relative z-10">
+              <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <p class="text-white font-bold text-base mb-2 relative z-10">Organize seus gastos</p>
+            <p class="text-white/70 text-sm leading-relaxed relative z-10">
+              Registrar suas despesas diariamente ajuda você a ter controle total sobre seu dinheiro e a alcançar seus objetivos financeiros.
+            </p>
+          </div>
+
+          <!-- Card limite mensal -->
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Seu limite mensal</p>
+            <p class="text-2xl font-extrabold text-gray-900 tracking-tight mb-4">R$ 3.000,00</p>
+            <div class="h-2 bg-gray-100 rounded-full overflow-hidden mb-2">
+              <div class="progress-fill h-full rounded-full"></div>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-brand">81% utilizado</span>
+              <span class="text-gray-400">R$ 549,25 disponíveis</span>
+            </div>
+          </div>
+
+          <!-- Card segurança -->
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex items-start gap-4">
+            <div class="w-9 h-9 rounded-full bg-brand-gradient flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-gray-800 mb-1">Seus dados estão seguros</p>
+              <p class="text-xs text-gray-500 leading-relaxed">
+                Todas as informações são criptografadas e protegidas com os mais altos padrões de segurança.
+              </p>
+            </div>
+          </div>
+
+        </div>
+        <!-- fim coluna esquerda -->
+
+
+        <!-- ── COLUNA DIREITA: formulário ── -->
+        <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+
+          <!-- Cabeçalho do card -->
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-gradient flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-bold text-gray-900">Novo Gasto</p>
+              <p class="text-xs text-gray-400">Informe o valor, categoria e detalhes da despesa</p>
+            </div>
+          </div>
+
+          <!-- Formulário -->
+          <form action="#" method="post" novalidate>
+
+            <!-- Valor + Data -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+
+              <div>
+                <label for="valor" class="block text-xs font-semibold text-gray-500 mb-1.5">
+                  Valor <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-semibold text-gray-400 select-none">R$</span>
+                  <input
+                    type="number"
+                    id="valor"
+                    name="valor"
+                    placeholder="0,00"
+                    min="0"
+                    step="0.01"
+                    required
+                    class="input-focus w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-sm text-gray-900 placeholder-gray-400 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="data" class="block text-xs font-semibold text-gray-500 mb-1.5">
+                  Data <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="data"
+                  name="data"
+                  required
+                  class="input-focus w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- Categoria (pills) -->
+            <div class="mb-4">
+              <label class="block text-xs font-semibold text-gray-500 mb-2">
+                Categoria <span class="text-red-500">*</span>
+              </label>
+              <div class="flex flex-wrap gap-2">
+
+                <button type="button" onclick="selectPill(this,'Alimentação')"
+                  class="cat-pill cat-pill-selected inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 hover:border-brand hover:text-brand transition-all">
+                  <span class="w-2 h-2 rounded-full bg-yellow-400 flex-shrink-0"></span>
+                  🍔 Alimentação
+                </button>
+
+                <button type="button" onclick="selectPill(this,'Transporte')"
+                  class="cat-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 hover:border-brand hover:text-brand transition-all">
+                  <span class="w-2 h-2 rounded-full bg-blue-400 flex-shrink-0"></span>
+                  🚌 Transporte
+                </button>
+
+                <button type="button" onclick="selectPill(this,'Lazer')"
+                  class="cat-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 hover:border-brand hover:text-brand transition-all">
+                  <span class="w-2 h-2 rounded-full bg-purple-400 flex-shrink-0"></span>
+                  🎬 Lazer
+                </button>
+
+                <button type="button" onclick="selectPill(this,'Saúde')"
+                  class="cat-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 hover:border-brand hover:text-brand transition-all">
+                  <span class="w-2 h-2 rounded-full bg-pink-400 flex-shrink-0"></span>
+                  💊 Saúde
+                </button>
+
+                <button type="button" onclick="selectPill(this,'Outros')"
+                  class="cat-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 hover:border-brand hover:text-brand transition-all">
+                  <span class="w-2 h-2 rounded-full bg-gray-400 flex-shrink-0"></span>
+                  📦 Outros
+                </button>
+
+              </div>
+              <input type="hidden" id="categoria" name="categoria" value="Alimentação" />
+            </div>
+
+            <!-- Descrição -->
+            <div class="mb-4">
+              <label for="descricao" class="block text-xs font-semibold text-gray-500 mb-1.5">
+                Descrição
+                <span class="font-normal text-gray-400">(opcional)</span>
+              </label>
+              <textarea
+                id="descricao"
+                name="descricao"
+                rows="3"
+                maxlength="200"
+                placeholder="Ex: Almoço com amigos, Mercado da semana..."
+                oninput="document.getElementById('charCount').textContent = this.value.length"
+                class="input-focus w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 resize-none transition-colors"
+              ></textarea>
+              <p class="text-right text-xs text-gray-400 mt-1">
+                <span id="charCount">0</span>/200
+              </p>
+            </div>
+
+            <!-- Forma de pagamento -->
+            <div class="mb-6">
+              <label for="pagamento" class="block text-xs font-semibold text-gray-500 mb-1.5">
+                Forma de pagamento
+              </label>
+              <div class="relative select-arrow-wrapper">
+                <select
+                  id="pagamento"
+                  name="pagamento"
+                  class="input-focus w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 appearance-none transition-colors pr-10"
+                >
+                  <option value="">Selecione uma forma</option>
+                  <option value="debito">Débito</option>
+                  <option value="credito">Crédito</option>
+                  <option value="pix">Pix</option>
+                  <option value="dinheiro">Dinheiro</option>
+                </select>
+                <svg class="select-arrow w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Botão submit -->
+            <button
+              type="submit"
+              class="btn-submit w-full bg-brand-gradient text-white font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-brand/30"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Salvar gasto
+            </button>
+
+          </form>
+        </div>
+        <!-- fim coluna direita -->
+
+      </div>
+      <!-- fim grid -->
+
+    </div>
+  </main>
+
+
+  <script>
+    /* Menu mobile */
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    }
+    function closeMenu() {
+      document.getElementById('mobileNav').classList.add('hidden');
+    }
+    function closeMobileNav(e) {
+      if (e.target === e.currentTarget) closeMenu();
+    }
+
+    /* Seleção de categoria */
+    function selectPill(btn, value) {
+      document.querySelectorAll('.cat-pill').forEach(function(p) {
+        p.classList.remove('cat-pill-selected');
+        p.classList.add('border-gray-200', 'bg-gray-50', 'text-gray-600');
+        p.classList.remove('border-transparent');
+      });
+      btn.classList.add('cat-pill-selected');
+      btn.classList.remove('border-gray-200', 'bg-gray-50', 'text-gray-600');
+      btn.classList.add('border-transparent');
+      document.getElementById('categoria').value = value;
+    }
+
+    /* Data atual como padrão */
+    (function() {
+      var d = new Date();
+      var pad = function(n) { return n < 10 ? '0' + n : n; };
+      document.getElementById('data').value =
+        d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+    })();
+  </script>
+
+</body>
+</html>
